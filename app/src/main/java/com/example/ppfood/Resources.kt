@@ -1,5 +1,6 @@
 package com.example.ppfood
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -28,7 +30,8 @@ data class AssistanceResource(
     val name: String,
     val type: String,
     val description: String,
-    val website: String
+    val website: String,
+    val phone: String = ""
 )
 
 val assistanceResources = mutableStateListOf(
@@ -56,6 +59,7 @@ val assistanceResources = mutableStateListOf(
 
 @Composable
 private fun ResourceCard(resource: AssistanceResource) {
+    val uriHandler = LocalUriHandler.current
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
@@ -90,8 +94,22 @@ private fun ResourceCard(resource: AssistanceResource) {
             Text(
                 text = resource.website,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.clickable {
+                    uriHandler.openUri(
+                        if (resource.website.startsWith("http")) resource.website else "https://${resource.website}"
+                    )
+                }
             )
+            if (resource.phone.isNotBlank()) {
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = resource.phone,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable { uriHandler.openUri("tel:${resource.phone}") }
+                )
+            }
         }
     }
 }

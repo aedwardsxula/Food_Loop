@@ -63,6 +63,8 @@ If you'd rather clone from the terminal, run git clone https://github.com/aedwar
 | kyleigh | Nov 16, 2026 | #6 Make each Home card open its matching screen             |
 | Emilio  | Nov 14, 2026 | #3 Create an empty screen and wire Nav                      |
 | Emilio  | Nov 14, 2026 | #4 Create the bottom navigation bar                      |
+| Emilio  | Nov 30, 2026 | #35 Add phone field to the resource data model |
+| Emilio  | Nov 30, 2026 | #38 Make phone numbers and links on Resources tappable |
 | Robin   | Nov 20, 2026 | #15 Create the data class for Store (name, address, state) |
 | Robin   | Nov 30, 2026 | #34 Build the Resources screen with the assistance list     |
 
