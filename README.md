@@ -64,6 +64,7 @@ If you'd rather clone from the terminal, run git clone https://github.com/aedwar
 | Emilio  | Nov 14, 2026 | #3 Create an empty screen and wire Nav                      |
 | Emilio  | Nov 14, 2026 | #4 Create the bottom navigation bar                      |
 | Robin   | Nov 20, 2026 | #15 Create the data class for Store (name, address, state) |
+| Robin   | Nov 30, 2026 | #34 Build the Resources screen with the assistance list     |
 
 
 
