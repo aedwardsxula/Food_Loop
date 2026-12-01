@@ -85,9 +85,6 @@ fun HomeScreen(navController: NavHostController){
 fun PlanMealsScreen() = EmptyScreen("Plan meals")
 
 @Composable
-fun ResourcesScreen() = EmptyScreen("Resources")
-
-@Composable
 private fun EmptyScreen(title: String) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text(title)
